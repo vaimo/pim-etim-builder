@@ -40,6 +40,7 @@ jobs:
         run: pnpm --filter @vaimo-pim-etim-builder/web exec vite build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
+          VITE_PASSWORD_HASH: ${{ secrets.PASSWORD_HASH }}
 
       - uses: actions/configure-pages@v5
 

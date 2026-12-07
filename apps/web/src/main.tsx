@@ -5,6 +5,7 @@ import { MantineProvider } from '@mantine/core';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.js';
+import { PasswordGate } from './components/PasswordGate.js';
 import { cssVariablesResolver, theme } from './theme.js';
 import './theme.css';
 import { AppStateProvider } from './state/AppStateContext.js';
@@ -12,9 +13,11 @@ import { AppStateProvider } from './state/AppStateContext.js';
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <MantineProvider theme={theme} cssVariablesResolver={cssVariablesResolver} defaultColorScheme="auto">
-      <AppStateProvider>
-        <App />
-      </AppStateProvider>
+      <PasswordGate>
+        <AppStateProvider>
+          <App />
+        </AppStateProvider>
+      </PasswordGate>
     </MantineProvider>
   </StrictMode>,
 );
